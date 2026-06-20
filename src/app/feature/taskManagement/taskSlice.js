@@ -12,6 +12,7 @@ export const fetchTodo = createAsyncThunk("task/fetch", async () => {
   const response = await fetch(
     "https://jsonplaceholder.typicode.com/todos?_limit=5",
   );
+
   const data = await response.json();
 
   return data.map((task) => ({
@@ -25,7 +26,11 @@ export const fetchTodo = createAsyncThunk("task/fetch", async () => {
 const taskSlice = createSlice({
   name: "task",
   initialState,
-  reducers: {},
+  reducers: {
+    onCreate: (state, action) => {
+      state.tasks.push(action.payload);
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(fetchTodo.pending, (state) => {
@@ -44,3 +49,4 @@ const taskSlice = createSlice({
 });
 
 export default taskSlice.reducer;
+export const { onCreate } = taskSlice.actions;

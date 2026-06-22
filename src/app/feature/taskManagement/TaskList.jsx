@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchTodo } from "./taskSlice";
 import { useNavigate } from "react-router-dom";
+import { onDelete } from "./taskSlice";
 
 const TaskList = () => {
   const [search, setSearch] = useState("All");
@@ -13,9 +14,13 @@ const TaskList = () => {
   const navigate = useNavigate();
   console.log(search);
 
+  const isFetched = useSelector((state) => state.tasks.isFetched);
+
   useEffect(() => {
-    dispatch(fetchTodo());
-  }, [dispatch]);
+    if (!isFetched) {
+      dispatch(fetchTodo());
+    }
+  }, [isFetched]);
 
   if (loading) {
     return <p>tasks loading...</p>;
@@ -60,7 +65,12 @@ const TaskList = () => {
                 >
                   Edit
                 </button>
-                <button className="bg-red-400 px-5 py-1">Delete</button>
+                <button
+                  className="bg-red-400 px-5 py-1"
+                  onClick={() => dispatch(onDelete({ id: task.id }))}
+                >
+                  Delete
+                </button>
               </div>
             </li>
           ))}

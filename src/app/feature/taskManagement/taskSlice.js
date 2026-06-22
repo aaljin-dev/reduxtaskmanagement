@@ -6,6 +6,7 @@ const initialState = {
   loading: false,
   error: null,
   status: "All",
+  isFetched: false,
 };
 
 export const fetchTodo = createAsyncThunk("task/fetch", async () => {
@@ -30,6 +31,24 @@ const taskSlice = createSlice({
     onCreate: (state, action) => {
       state.tasks.push(action.payload);
     },
+    onEdit: (state, action) => {
+      const { id, title, description, status } = action.payload;
+
+      const task = state.tasks.find((task) => task.id === id);
+
+      console.log("Found Task:", task);
+
+      if (task) {
+        task.title = title;
+        task.description = description;
+        task.status = status;
+      }
+    },
+    onDelete: (state, action) => {
+      const { id } = action.payload;
+      state.tasks = state.tasks.filter((task) => task.id !== id);
+      console.log("Delete");
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -40,6 +59,7 @@ const taskSlice = createSlice({
       .addCase(fetchTodo.fulfilled, (state, action) => {
         state.loading = false;
         state.tasks = action.payload;
+        state.isFetched = true;
       })
       .addCase(fetchTodo.rejected, (state, action) => {
         state.loading = false;
@@ -49,4 +69,4 @@ const taskSlice = createSlice({
 });
 
 export default taskSlice.reducer;
-export const { onCreate } = taskSlice.actions;
+export const { onCreate, onEdit, onDelete } = taskSlice.actions;

@@ -3,10 +3,13 @@ import { useDispatch, useSelector } from "react-redux";
 import { onCreate } from "./taskSlice";
 import React from "react";
 import TaskList from "./TaskList";
-import TaskSearch from "./TaskSearch";
 
 const TaskForm = () => {
-  const [all, setAll] = useState({});
+  const [all, setAll] = useState({
+    title: "",
+    description: "",
+    status: "To Do",
+  });
 
   const tasks = useSelector((state) => state.tasks.tasks);
 
@@ -27,7 +30,7 @@ const TaskForm = () => {
     });
   };
 
-  const canCreate = all.title && all.description;
+  const canCreate = Boolean(all.title && all.description && all.status);
 
   return (
     <div>
@@ -60,7 +63,7 @@ const TaskForm = () => {
               <br />
               <select
                 name="status"
-                value={all.status || " "}
+                value={all.status}
                 id=""
                 className="mb-2 border-2 px-2 py-2 rounded-2xl"
                 onChange={(e) =>
@@ -84,7 +87,6 @@ const TaskForm = () => {
         </div>
       </div>
       <TaskList />
-      <TaskSearch />
     </div>
   );
 };

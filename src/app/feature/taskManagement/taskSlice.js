@@ -5,7 +5,7 @@ const initialState = {
   tasks: [],
   loading: false,
   error: null,
-  status: "All",
+
   isFetched: false,
 };
 
